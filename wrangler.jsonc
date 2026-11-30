@@ -9,7 +9,7 @@
       "binding": "DB",
       "database_name": "blog-db",
       // Replace with the id printed by `npx wrangler d1 create blog-db`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a32a9a43-8972-41d7-9f9f-7de3ea5f31e0",
       "migrations_dir": "migrations"
     }
   ],
