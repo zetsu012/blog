@@ -1,0 +1,9 @@
+---
+import { author } from '../lib/db';
+const a = author();
+---
+{a.avatar ? (
+  <img src={a.avatar} alt={a.name} title={a.name} width="16" height="16" class="size-4 shrink-0 overflow-hidden rounded-full" loading="lazy" decoding="async" />
+) : (
+  <span class="flex size-4 shrink-0 items-center justify-center rounded-full bg-accent-blue text-[8px] text-white">{a.name[0]}</span>
+)}

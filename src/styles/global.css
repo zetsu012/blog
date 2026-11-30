@@ -1,0 +1,244 @@
+@import 'tailwindcss';
+@import './prose.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Fonts (all SIL OFL, self-hosted) ---------- */
+@font-face { font-family: writer; src: url(/fonts/iAWriterQuattroS-Regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: writer; src: url(/fonts/iAWriterQuattroS-Italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: writer; src: url(/fonts/iAWriterQuattroS-Bold.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: writer; src: url(/fonts/iAWriterQuattroS-BoldItalic.woff2) format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'writer Fallback'; src: local('Arial'); ascent-override: 85.4%; descent-override: 22.91%; line-gap-override: 0%; size-adjust: 120.02%; }
+
+@font-face { font-family: zedMono; src: url(/fonts/lilex-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'zedMono Fallback'; src: local('Arial'); ascent-override: 75.97%; descent-override: 22.89%; line-gap-override: 0%; size-adjust: 131.49%; }
+
+@font-face { font-family: plexSerif; src: url(/fonts/ibm-plex-serif-latin-300-normal.woff2) format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: plexSerif; src: url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: plexSerif; src: url(/fonts/ibm-plex-serif-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: plexSerif; src: url(/fonts/ibm-plex-serif-latin-600-normal.woff2) format('woff2'); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: plexSerif; src: url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'plexSerif Fallback'; src: local('Times New Roman'); ascent-override: 96.26%; descent-override: 25.82%; line-gap-override: 0%; size-adjust: 106.49%; }
+
+@font-face { font-family: 'IBM Plex Sans'; src: url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); font-weight: 500 700; font-style: normal; font-display: swap; }
+
+/* ---------- Design tokens (mirrors zed.dev) ---------- */
+@theme {
+  --font-writer: 'writer', 'writer Fallback';
+  --font-zed-mono: 'zedMono', 'zedMono Fallback';
+  --font-plex-serif: 'plexSerif', 'plexSerif Fallback';
+  --font-plex-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-accent-blue: lab(36.3314% 31.1715 -81.0014);
+
+  --color-offgray-50: color-mix(in oklch, var(--offgray), white 80%);
+  --color-offgray-100: color-mix(in oklch, var(--offgray), white 65%);
+  --color-offgray-200: color-mix(in oklch, var(--offgray), white 55%);
+  --color-offgray-300: color-mix(in oklch, var(--offgray), white 40%);
+  --color-offgray-400: color-mix(in oklch, var(--offgray), white 15%);
+  --color-offgray-500: var(--offgray);
+  --color-offgray-600: color-mix(in oklch, var(--offgray), black 14%);
+  --color-offgray-700: color-mix(in oklch, var(--offgray), black 27%);
+  --color-offgray-800: color-mix(in oklch, var(--offgray), black 38%);
+  --color-offgray-900: color-mix(in oklch, var(--offgray), black 54%);
+  --color-offgray-950: color-mix(in oklch, var(--offgray), black 68.5%);
+  --color-offgray-975: color-mix(in oklch, var(--offgray), black 71%);
+  --color-offgray-1000: color-mix(in oklch, var(--offgray), black 89%);
+  --color-offgray: var(--offgray);
+
+  --color-cream-50: color-mix(in oklch, var(--cream), white 92%);
+  --color-cream-100: color-mix(in oklch, var(--cream), white 64%);
+  --color-cream-200: color-mix(in oklch, var(--cream), white 45%);
+  --color-cream-300: color-mix(in oklch, var(--cream), white 33%);
+  --color-cream-700: color-mix(in oklch, var(--cream), black 28%);
+  --color-cream-900: color-mix(in oklch, var(--cream), black 56%);
+
+  --radius-xs: 0.125rem;
+  --blog-content-width: 740px;
+}
+
+:root {
+  --offgray: lab(49.9596% 0.806361 -8.95824);
+  --cream: #7f7866;
+  --node-vertical-offset: 3.5px;
+  --node-horizontal-offset: -3.5px;
+}
+
+html.light {
+  color-scheme: light;
+  --sh-default: 6px 6px 0 #074dcf0f, -6px -6px 0 #074dcf0f;
+  --sh-alt: 6px 6px 0 #365ba10f;
+  --nav-bg-color: #f7f7f2;
+  --h0-weight: 340; --h1-weight: 390; --h2-weight: 390; --h3-weight: 380; --h4-weight: 410;
+}
+html.dark {
+  color-scheme: dark;
+  --sh-default: 5px 5px 0 #668acc0d, -5px -5px 0 #668acc0d;
+  --sh-alt: 5px 5px 0 #668acc1a;
+  --nav-bg-color: #121417;
+  --h0-weight: 320; --h1-weight: 320; --h2-weight: 360; --h3-weight: 360; --h4-weight: 360;
+}
+
+@layer base {
+  html, body {
+    overscroll-behavior-y: none;
+    scrollbar-gutter: stable;
+    text-shadow: 1px 1px 1px #00000001;
+    color: var(--color-offgray-800);
+    text-rendering: geometricPrecision !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+}
+::selection { color: #201e13; background-color: #eceadf; }
+
+/* ---------- Zed utility recipes ---------- */
+@utility container-max-w {
+  /* Centre column: 1080px basis that may shrink; flanking spacers absorb the rest. */
+  flex: 0 1 1080px;
+  max-width: 1080px;
+  min-width: 0;
+}
+@utility subheader {
+  font-family: var(--font-zed-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+}
+@utility default-border-color {
+  border-color: var(--color-offgray-50);
+  &:where(.dark, .dark *) { border-color: color-mix(in oklab, var(--color-offgray-600) 14%, transparent); }
+}
+@utility default-border-text-color {
+  color: var(--color-offgray-50);
+  &:where(.dark, .dark *) { color: color-mix(in oklab, var(--color-offgray-600) 14%, transparent); }
+}
+@utility high-contrast-text {
+  color: var(--color-black);
+  &:where(.dark, .dark *) { color: var(--color-white); }
+}
+@utility nav-background {
+  background-color: var(--color-cream-50);
+  &:where(.dark, .dark *) { background-color: var(--color-offgray-950); }
+}
+@utility fv-style {
+  &:focus { outline: 2px solid transparent; outline-offset: 2px; }
+  &:focus-visible, &:has(:focus-visible) {
+    outline: 3px solid color-mix(in oklab, var(--color-accent-blue) 50%, transparent);
+    outline-offset: 2px;
+  }
+}
+@utility h1 { font-size: clamp(1.7rem, 1.5rem + 1.85vw, 2rem); font-weight: var(--h1-weight, 340); line-height: 1.2; }
+@utility h2 { font-size: clamp(1.4rem, 1.5rem + 1.55vw, 1.6rem); font-weight: var(--h2-weight, 400); line-height: 1.25; }
+@utility h3 { font-size: clamp(1.2rem, 1rem + 1vw, 1.35rem); font-weight: var(--h3-weight, 400); letter-spacing: 0.005em; line-height: 1.3; }
+@utility h4 { font-size: clamp(1.125rem, 0.9rem + 0.75vw, 1.15rem); font-weight: var(--h4-weight, 400); line-height: 1.2; }
+
+/* Diamond "nodes" at section corners */
+@utility node {
+  position: absolute;
+  z-index: 99;
+  width: 0.375rem;
+  height: 0.375rem;
+  rotate: 45deg;
+  border: 1px solid var(--color-offgray-100);
+  background: var(--color-white);
+  &:where(.dark, .dark *) { border-color: var(--color-offgray-900); background: var(--color-offgray-1000); }
+}
+
+/* Underlined link recipe used everywhere on zed.dev */
+@utility zlink {
+  color: var(--color-accent-blue);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-accent-blue) 20%, transparent);
+  &:hover { text-decoration-color: color-mix(in oklab, var(--color-accent-blue) 80%, transparent); }
+  &:where(.dark, .dark *) {
+    color: var(--color-blue-300);
+    text-decoration-color: color-mix(in oklab, var(--color-blue-300) 20%, transparent);
+  }
+  &:where(.dark, .dark *):hover { text-decoration-color: color-mix(in oklab, var(--color-blue-400) 80%, transparent); }
+}
+
+/* 10px grid pattern that fills the outer gutters */
+@utility grid-gutter {
+  --grid-line: color-mix(in oklab, var(--color-accent-blue) 15%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, var(--grid-line) 0.5px, transparent 0.5px);
+  background-size: 10px 10px;
+  &:where(.dark, .dark *) { --grid-line: color-mix(in oklab, var(--color-blue-300) 5%, transparent); }
+}
+
+/* ---------- Admin form controls (same visual language as zed.dev buttons) ---------- */
+@utility input {
+  height: 2rem;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-offgray-100);
+  background: color-mix(in oklab, var(--color-white) 70%, transparent);
+  padding: 0 0.625rem;
+  font-size: 0.875rem;
+  color: var(--color-black);
+  outline: none;
+  &:focus { border-color: color-mix(in oklab, var(--color-accent-blue) 60%, transparent); }
+  &:where(.dark, .dark *) {
+    border-color: color-mix(in oklab, var(--color-offgray-600) 30%, transparent);
+    background: color-mix(in oklab, var(--color-offgray-900) 20%, transparent);
+    color: var(--color-white);
+  }
+}
+@utility field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-family: var(--font-zed-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  & .input, & label { font-family: var(--font-writer); letter-spacing: normal; text-transform: none; }
+}
+@utility btn-secondary {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-offgray-100);
+  background: color-mix(in oklab, var(--color-white) 60%, transparent);
+  padding: 0 0.625rem;
+  font-family: var(--font-plex-sans);
+  font-size: 0.875rem;
+  letter-spacing: -0.025em;
+  color: var(--color-black);
+  box-shadow: hsl(218 5% 50% / 0.08) 0 -2px 0 0 inset;
+  &:hover { background: color-mix(in oklab, var(--color-offgray-50) 60%, transparent); }
+  &:active { translate: 0 1px; }
+  &:where(.dark, .dark *) {
+    border-color: color-mix(in oklab, var(--color-offgray-600) 30%, transparent);
+    background: color-mix(in oklab, var(--color-offgray-900) 20%, transparent);
+    color: var(--color-offgray-50);
+  }
+  &:where(.dark, .dark *):hover { background: color-mix(in oklab, var(--color-offgray-500) 10%, transparent); }
+}
+@utility btn-primary {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-image: linear-gradient(to bottom, var(--color-blue-700), var(--color-accent-blue));
+  padding: 0 0.625rem;
+  font-family: var(--font-plex-sans);
+  font-size: 0.875rem;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
+  cursor: pointer;
+  box-shadow: hsl(219 93% 30%) 0 -2px 0 0 inset, hsl(219 93% 95%) 0 1px 3px 0;
+  &:hover { background: hsl(219 93% 35%); box-shadow: none; }
+  &:active { translate: 0 1px; }
+  &:where(.dark, .dark *) { box-shadow: hsl(219 93% 30%) 0 -2px 0 0 inset, hsl(0 0% 0% / 0.4) 0 1px 3px 0; }
+}

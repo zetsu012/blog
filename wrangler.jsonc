@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blog",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blog-db",
+      // Replace with the id printed by `npx wrangler d1 create blog-db`
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "blog-media" }
+  ],
+  "vars": {
+    "AUTHOR_NAME": "Ankit Chhetri",
+    "AUTHOR_AVATAR": "https://avatars.githubusercontent.com/zetsu012?s=64",
+    "AUTHOR_URL": "https://github.com/zetsu012",
+    "SITE_TITLE": "Ankit Chhetri — Blog"
+  }
+}

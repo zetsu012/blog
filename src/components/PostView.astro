@@ -1,0 +1,81 @@
+---
+// Renders a full post (used by the public page and the admin draft preview).
+import type { PostRow } from '../lib/db';
+import { author, parseToc } from '../lib/db';
+import { longDate } from '../lib/format';
+import Section from './Section.astro';
+import Avatar from './Avatar.astro';
+
+interface Props {
+  post: PostRow;
+}
+const { post } = Astro.props;
+const a = author();
+const toc = parseToc(post.toc_json);
+const tocLink =
+  'fv-style inline text-sm text-black underline decoration-accent-blue/20 hover:decoration-accent-blue/80 dark:text-offgray-100 dark:decoration-blue-300/20 dark:hover:decoration-blue-400/80';
+---
+<Section innerClass="p-4 px-4 py-6 lg:px-12 lg:py-16">
+  <header class="flex w-full flex-col justify-center gap-6">
+    <h1 class="h1 max-w-[850px] scroll-mt-24 text-balance font-plex-serif text-accent-blue dark:text-blue-300">{post.title}</h1>
+    <div class="flex flex-col gap-2.5">
+      <div class="flex flex-wrap gap-2 md:gap-4">
+        <a href={a.url} target="_blank" rel="noopener noreferrer" class="group relative flex items-center underline decoration-accent-blue/20 high-contrast-text hover:decoration-accent-blue/80 dark:decoration-blue-400/40 dark:hover:decoration-blue-400/80">
+          <div class="flex h-6 items-center space-x-2"><Avatar /><p class="text-sm">{a.name}</p></div>
+        </a>
+      </div>
+      <p class="text-xs dark:text-offgray-500">{longDate(post.published_at ?? post.updated_at)}</p>
+    </div>
+  </header>
+</Section>
+
+<Section innerClass="relative justify-between gap-16 p-4 lg:flex lg:flex-row-reverse lg:items-start lg:p-12">
+  <nav class="sticky top-24 hidden w-[256px] flex-none flex-col gap-1 lg:flex" aria-label="On this page">
+    {toc.length > 0 && (
+      <>
+        <h2 class="subheader mb-2 flex items-center gap-2 text-xs">On This Page</h2>
+        <ul class="ml-0.5 space-y-1 border-l border-offgray-100 pl-4 dark:border-offgray-600/20" id="toc">
+          {toc.map((t) => (
+            <li style={`margin-left:${(t.depth - 2) * 2}ch`}>
+              <a class={tocLink} href={`#${t.id}`} data-toc={t.id}>{t.text}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    <div class="mt-6 rounded-sm border bg-white/60 p-2.5 default-border-color dark:bg-offgray-900/20">
+      <h2 class="mb-1 flex items-center gap-2 text-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h13M12 5l7 7-7 7" /></svg>
+        Keep reading:
+      </h2>
+      <div class="flex flex-col items-start gap-1 pl-5.5">
+        <a class="zlink fv-style inline text-sm" href="/blog">All posts →</a>
+        {post.category_slug && <a class="zlink fv-style inline text-sm" href={`/blog/category/${post.category_slug}`}>More in {post.category_name} →</a>}
+        <a class="zlink fv-style inline text-sm" href="/rss.xml">RSS feed →</a>
+      </div>
+    </div>
+  </nav>
+  <article class="article w-full lg:mx-auto lg:min-w-sm lg:max-w-(--blog-content-width)" set:html={post.content_html} />
+</Section>
+
+<script>
+  // Highlight the TOC entry for the heading currently in view.
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach((a) => links.set(a.dataset.toc!, a));
+  if (links.size) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.classList.remove('!decoration-accent-blue/80', 'dark:!decoration-blue-400/80'));
+          links.get(e.target.id)?.classList.add('!decoration-accent-blue/80', 'dark:!decoration-blue-400/80');
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px' },
+    );
+    links.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
+</script>
