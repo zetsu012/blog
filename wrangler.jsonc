@@ -1,25 +1,37 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "blog",
-  "compatibility_date": "2026-11-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "observability": { "enabled": true },
-  "d1_databases": [
-    {
-      "binding": "blog_db",
-      "database_name": "blog-db",
-      // Replace with the id printed by `npx wrangler d1 create blog-db`
-      "database_id": "a32a9a43-8972-41d7-9f9f-7de3ea5f31e0",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "r2_buckets": [
-    { "binding": "MEDIA", "bucket_name": "blog-media" }
-  ],
-  "vars": {
-    "AUTHOR_NAME": "Ankit Chhetri",
-    "AUTHOR_AVATAR": "https://avatars.githubusercontent.com/zetsu012?s=64",
-    "AUTHOR_URL": "https://github.com/zetsu012",
-    "SITE_TITLE": "Ankit Chhetri — Blog"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "blog",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "blog_db",
+			"database_name": "blog-db",
+			// Replace with the id printed by `npx wrangler d1 create blog-db`
+			"database_id": "a32a9a43-8972-41d7-9f9f-7de3ea5f31e0",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "blog-media"
+		},
+		{
+			"bucket_name": "blog-media",
+			"binding": "blog_media",
+			"remote": true
+		}
+	],
+	"vars": {
+		"AUTHOR_NAME": "Ankit Chhetri",
+		"AUTHOR_AVATAR": "https://avatars.githubusercontent.com/zetsu012?s=64",
+		"AUTHOR_URL": "https://github.com/zetsu012",
+		"SITE_TITLE": "Ankit Chhetri — Blog"
+	}
 }
