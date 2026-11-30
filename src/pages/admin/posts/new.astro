@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostEditor from '../../../components/admin/PostEditor.astro';
+import { listCategories } from '../../../lib/db';
+
+const categories = await listCategories();
+---
+<BaseLayout title="New post" noindex>
+  <PostEditor post={null} categories={categories} />
+</BaseLayout>

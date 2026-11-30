@@ -1,0 +1,13 @@
+---
+interface Props {
+  variant: 'newest' | 'featured' | 'draft';
+}
+const { variant } = Astro.props;
+const styles = {
+  newest: 'border-blue-300 bg-blue-200/10 text-blue-800 dark:border-blue-400/15 dark:bg-blue-800/5 dark:text-blue-200',
+  featured: 'border-green-300/50 bg-green-200/10 text-green-900 dark:border-green-400/15 dark:bg-green-800/5 dark:text-green-200',
+  draft: 'border-amber-300/60 bg-amber-200/10 text-amber-900 dark:border-amber-400/20 dark:bg-amber-800/5 dark:text-amber-200',
+};
+const label = { newest: 'Newest', featured: 'Featured', draft: 'Draft' }[variant];
+---
+<div class:list={['flex h-[18px] w-fit shrink-0 items-center gap-1.5 rounded-xs border px-1 pt-px font-mono text-[0.625rem] leading-6', styles[variant]]}>{label}</div>

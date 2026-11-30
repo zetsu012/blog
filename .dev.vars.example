@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development. Generate the hash with:
+#   npm run hash-password -- "your-password"
+ADMIN_PASSWORD_HASH="pbkdf2$100000$<salt>$<hash>"
+SESSION_SECRET="<long random string>"

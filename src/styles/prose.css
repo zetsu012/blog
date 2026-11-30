@@ -1,0 +1,111 @@
+/* Article body styles — mirrors zed.dev blog post markup. Imported from global.css. */
+
+.article {
+  & > p, & li { line-height: var(--leading-relaxed); }
+  & > p { margin-bottom: 1rem; }
+
+  & a:not(.anchor) { @apply zlink fv-style; }
+
+  & strong { @apply high-contrast-text; font-weight: 700; }
+
+  & h2, & h3, & h4 {
+    font-family: var(--font-plex-serif);
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
+    position: relative;
+    @apply high-contrast-text;
+  }
+  & h2 { @apply default-border-color; margin: 2rem 0 1rem; padding-bottom: 0.625rem; border-bottom-width: 1px; }
+  & h3 { margin: 1.75rem 0 0.75rem; }
+  & h4 { margin: 1.5rem 0 0.5rem; }
+  & .anchor {
+    position: absolute;
+    left: -1.5rem;
+    top: 50%;
+    translate: 0 -50%;
+    opacity: 0;
+    color: var(--color-offgray-400);
+    transition: opacity 150ms;
+  }
+  & h2 .anchor { translate: 0 calc(-50% - 0.3rem); }
+  & :is(h2, h3, h4):hover .anchor { opacity: 1; }
+
+  & ul, & ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+  & ul { list-style: disc; }
+  & ol { list-style: decimal; }
+  & li { margin: 0.25rem 0; }
+  & li::marker { color: var(--color-offgray-400); }
+
+  & blockquote {
+    @apply default-border-color;
+    border-left-width: 2px;
+    padding-left: 1rem;
+    margin: 0 0 1rem;
+    font-style: italic;
+  }
+
+  & hr { @apply default-border-color; margin: 2rem 0; }
+
+  & :not(pre) > code {
+    @apply default-border-color;
+    font-family: var(--font-zed-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.3em;
+    border-width: 1px;
+    border-radius: var(--radius-xs);
+    background: color-mix(in oklab, var(--color-offgray-50) 40%, transparent);
+    &:where(.dark, .dark *) { background: color-mix(in oklab, var(--color-offgray-800) 30%, transparent); }
+  }
+
+  & pre.shiki {
+    @apply default-border-color;
+    font-family: var(--font-zed-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    padding: 0.875rem 1rem;
+    margin: 0 0 1rem;
+    overflow-x: auto;
+    border-width: 1px;
+    border-radius: var(--radius-sm);
+    box-shadow: 2px 2px 0 hsla(219, 93%, 42%, 0.06);
+    &:where(.dark, .dark *) { box-shadow: 2px 2px 0 hsla(219, 90%, 60%, 0.08); }
+  }
+
+  & figure.figure {
+    @apply default-border-color;
+    margin: 0 0 1rem;
+    overflow: clip;
+    border-width: 1px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in oklab, var(--color-white) 60%, transparent);
+    box-shadow: 2px 2px 0 hsla(219, 93%, 42%, 0.06);
+    &:where(.dark, .dark *) {
+      background: color-mix(in oklab, var(--color-offgray-900) 15%, transparent);
+      box-shadow: 2px 2px 0 hsla(219, 90%, 60%, 0.08);
+    }
+    & img { display: block; width: 100%; height: auto; }
+    & figcaption {
+      @apply default-border-color;
+      padding: 0.625rem 0.75rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-style: italic;
+      border-top-width: 1px;
+      color: var(--color-offgray-500);
+      &:where(.dark, .dark *) {
+        color: var(--color-offgray-200);
+        background: color-mix(in oklab, var(--color-offgray-800) 10%, transparent);
+      }
+    }
+  }
+
+  & table { width: 100%; margin: 0 0 1rem; font-size: 0.875rem; border-collapse: collapse; }
+  & th, & td { @apply default-border-color; border-bottom-width: 1px; padding: 0.4rem 0.6rem; text-align: left; }
+  & th { @apply high-contrast-text; font-weight: 700; }
+
+  & > *:first-child { margin-top: 0; }
+}
+
+/* Shiki dual themes, switched by html.light / html.dark (as on zed.dev) */
+html.light .shiki, html.light .shiki span { color: var(--shiki-light); background-color: var(--shiki-light-bg); }
+html.dark .shiki, html.dark .shiki span { color: var(--shiki-dark); background-color: var(--shiki-dark-bg); }

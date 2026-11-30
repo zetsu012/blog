@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+
+if (Astro.locals.isAdmin) return Astro.redirect('/admin');
+const error = Astro.url.searchParams.get('error');
+const message =
+  error === 'locked' ? 'Too many attempts. Try again in 15 minutes.' : error === 'invalid' ? 'Wrong password.' : null;
+---
+<BaseLayout title="Sign in" noindex>
+  <Section innerClass="flex min-h-[60vh] items-center justify-center p-6">
+    <form method="post" action="/api/auth/login" class="flex w-full max-w-sm flex-col gap-4 rounded-sm border bg-white/60 p-6 default-border-color shadow-[6px_6px_0_hsla(219,_93%,_42%,_0.04)] dark:bg-offgray-900/20 dark:shadow-[5px_5px_0_hsla(219,_90%,_60%,_0.04)]">
+      <div class="subheader">Admin</div>
+      <h1 class="h2 font-plex-serif high-contrast-text">Sign in</h1>
+      <label class="flex flex-col gap-1.5 text-sm">
+        Password
+        <input name="password" type="password" required autofocus autocomplete="current-password" class="input" />
+      </label>
+      {message && <p class="font-zed-mono text-xs text-red-600 dark:text-red-400">{message}</p>}
+      <button type="submit" class="btn-primary">Sign in</button>
+    </form>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import type { PostSummary } from '../lib/db';
+import { author } from '../lib/db';
+import { longDate } from '../lib/format';
+import Avatar from './Avatar.astro';
+import Badge from './Badge.astro';
+
+interface Props {
+  post: PostSummary;
+  newest?: boolean;
+}
+const { post, newest = false } = Astro.props;
+const a = author();
+const inset = '[box-shadow:hsl(218,_5%,_50%,_0.05)_0_-2px_0_0_inset] dark:[box-shadow:hsl(218,_5%,_40%,_0.05)_0_-2px_0_0_inset]';
+---
+<a
+  href={`/blog/${post.slug}`}
+  class:list={[
+    'fv-style group flex w-full cursor-pointer flex-col overflow-clip rounded-sm border border-offgray-100/70 hover:border-offgray-300 dark:border-offgray-600/25 dark:hover:border-offgray-300/40 lg:active:translate-y-px lg:active:scale-[.99] hover:[box-shadow:_var(--sh-alt)]',
+    inset,
+  ]}
+>
+  <div class="relative flex h-[200px] w-full shrink-0 grow items-center justify-center overflow-clip rounded-sm bg-white/60 p-2 md:h-[220px] dark:bg-offgray-800/5">
+    <div class="relative flex size-full items-center justify-center overflow-clip rounded-xs border default-border-color">
+      {post.cover_image ? (
+        <img src={post.cover_image} alt="" class="size-full object-cover" loading="lazy" decoding="async" />
+      ) : (
+        <div class="grid-gutter flex size-full items-center justify-center">
+          <span class="max-w-[80%] text-center font-plex-serif text-2xl font-light text-offgray-400 dark:text-offgray-600">{post.title}</span>
+        </div>
+      )}
+    </div>
+  </div>
+  <div class:list={['flex h-fit shrink-0 flex-col gap-1 border-t border-offgray-100/60 bg-white/60 p-3.5 md:flex-1 dark:border-gray-600/30 dark:bg-offgray-800/8', inset]}>
+    <h2 class="truncate font-plex-serif text-[0.9375rem] high-contrast-text">{post.title}</h2>
+    <p class="line-clamp-2 h-12 text-sm leading-6">{post.excerpt}</p>
+    <div class="mt-auto flex items-center justify-between gap-2 pt-2">
+      <div class="flex items-center gap-2">
+        <Avatar />
+        <p class="hidden truncate text-nowrap font-zed-mono text-[0.625rem] leading-5 sm:flex">{a.name}</p>
+      </div>
+      <div class="flex h-5 items-baseline gap-2">
+        <p class="font-zed-mono text-[0.625rem] leading-5 text-offgray-600 dark:text-offgray-500">{longDate(post.published_at)}</p>
+        {newest && <Badge variant="newest" />}
+      </div>
+    </div>
+  </div>
+</a>

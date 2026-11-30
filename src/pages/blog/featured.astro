@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogIndex from '../../components/BlogIndex.astro';
+import { listCategories, listPublishedPosts } from '../../lib/db';
+
+const [all, posts, categories] = await Promise.all([
+  listPublishedPosts(),
+  listPublishedPosts({ featured: true }),
+  listCategories(),
+]);
+---
+<BaseLayout title="Featured Posts">
+  <BlogIndex cards={all.slice(0, 3)} posts={posts} categories={categories} active="featured" />
+</BaseLayout>

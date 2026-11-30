@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogIndex from '../../components/BlogIndex.astro';
+import { listCategories, listPublishedPosts } from '../../lib/db';
+
+const [posts, categories] = await Promise.all([listPublishedPosts(), listCategories()]);
+const cards = posts.slice(0, 3);
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60');
+---
+<BaseLayout title="Blog" description="Writing on software, AI and engineering.">
+  <BlogIndex cards={cards} posts={posts} categories={categories} active="all" />
+</BaseLayout>

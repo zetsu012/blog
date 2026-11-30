@@ -1,0 +1,76 @@
+---
+import { env } from '../lib/env';
+const isAdmin = Astro.locals.isAdmin;
+const name = env.AUTHOR_NAME || 'Blog';
+const path = Astro.url.pathname;
+const navLink =
+  'fv-style group flex h-8 select-none items-center justify-center gap-1.5 text-nowrap rounded-sm border border-transparent px-2.5 text-sm tracking-tight text-black hover:bg-offgray-50/80 dark:text-offgray-50 dark:hover:bg-offgray-500/10 lg:active:translate-y-px lg:active:scale-[.99]';
+const secondaryBtn =
+  'fv-style flex h-8 select-none items-center justify-center gap-1.5 text-nowrap rounded-sm border px-2.5 text-sm tracking-tight border-offgray-100 bg-white/60 text-black hover:bg-offgray-50/60 dark:border-offgray-600/30 dark:bg-offgray-900/20 dark:text-offgray-50 dark:hover:bg-offgray-500/10 [box-shadow:hsl(218,_5%,_50%,_0.08)_0_-2px_0_0_inset] lg:active:translate-y-px lg:active:scale-[.99]';
+const primaryBtn =
+  'fv-style flex h-8 select-none items-center justify-center gap-1.5 text-nowrap rounded-sm border border-transparent bg-linear-to-b from-blue-700 to-accent-blue px-2.5 pr-1 text-sm tracking-tight text-white [box-shadow:hsl(219,_93%,_30%)_0_-2px_0_0_inset,_hsl(219,_93%,_95%)_0_1px_3px_0] dark:[box-shadow:hsl(219,_93%,_30%)_0_-2px_0_0_inset,_hsl(0,_0%,_0%,_0.4)_0_1px_3px_0] hover:bg-[hsl(219,_93%,_35%)] hover:[box-shadow:none] lg:active:translate-y-px lg:active:scale-[.99]';
+const kbd =
+  'hidden h-5 min-w-5 max-w-max items-center justify-center rounded-xs border border-gray-500/20 bg-gray-50/50 px-1 font-mono text-[.6875rem] leading-none text-offgray-600 sm:flex dark:border-offgray-400/10 dark:bg-cream-900/20 dark:text-offgray-100';
+---
+<header class="nav-background sticky top-0 z-100 flex h-[57px] min-w-0 shrink-0 border-b default-border-color font-plex-sans">
+  <span class="w-4 shrink-0 border-r default-border-color sm:w-6 md:w-12 lg:border-r-0"></span>
+  <span class="hidden flex-1 border-x default-border-color lg:block"></span>
+  <nav aria-label="Main navigation" class="relative isolate z-2 flex items-center justify-between gap-4 pl-3 pr-3 container-max-w lg:gap-0 lg:pl-3.5">
+    <div class="node" style="bottom: calc(-1 * var(--node-vertical-offset)); left: var(--node-horizontal-offset)"></div>
+    <div class="node" style="bottom: calc(-1 * var(--node-vertical-offset)); right: var(--node-horizontal-offset)"></div>
+    <div class="flex flex-none items-center gap-2.5">
+      <a href="/blog" class="fv-style flex items-center gap-2 rounded" aria-label="Go to blog home">
+        <svg width="23" height="23" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="text-accent-blue dark:text-blue-300">
+          <rect x="1" y="1" width="30" height="30" rx="3" stroke="currentColor" stroke-width="2" />
+          <path d="M9 23 16 8l7 15M11.5 18h9" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        </svg>
+        <span class="text-[1.2rem] font-medium tracking-tight text-black dark:text-white">{name}</span>
+      </a>
+      <ul class="ml-4 hidden items-center gap-1 md:flex">
+        <li><a class:list={[navLink, path.startsWith('/blog') && 'bg-offgray-50/60 dark:bg-offgray-500/10']} href="/blog">Blog</a></li>
+        <li><a class={navLink} href="/rss.xml">RSS</a></li>
+        <li><a class={navLink} href={env.AUTHOR_URL || '#'} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+    <ul class="flex items-center gap-2">
+      <li>
+        <button type="button" id="theme-toggle" class:list={[secondaryBtn, 'pr-1']} aria-label="Toggle light/dark theme">
+          <svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
+          <svg class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <span class="hidden sm:inline">Theme</span>
+          <kbd aria-hidden="true" class={kbd}>T</kbd>
+        </button>
+      </li>
+      {isAdmin ? (
+        <>
+          <li class="hidden sm:block"><a class={secondaryBtn} href="/admin">Dashboard</a></li>
+          <li>
+            <a class={primaryBtn} href="/admin/posts/new">
+              New post
+              <kbd aria-hidden="true" class:list={[kbd, '!border-white/20 !bg-white/10 !text-white']}>N</kbd>
+            </a>
+          </li>
+        </>
+      ) : null}
+    </ul>
+  </nav>
+  <span class="hidden flex-1 border-x default-border-color lg:block"></span>
+  <span class="w-4 shrink-0 border-l default-border-color sm:w-6 md:w-12 lg:border-l-0"></span>
+</header>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const toggle = () => {
+    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    document.documentElement.classList.remove('dark', 'light');
+    document.documentElement.classList.add(next);
+    try { localStorage.setItem('theme', next); } catch {}
+  };
+  btn?.addEventListener('click', toggle);
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement | null;
+    if (e.metaKey || e.ctrlKey || e.altKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+    if (e.key === 't' || e.key === 'T') toggle();
+    if ((e.key === 'n' || e.key === 'N') && document.querySelector('a[href="/admin/posts/new"]')) location.href = '/admin/posts/new';
+  });
+</script>

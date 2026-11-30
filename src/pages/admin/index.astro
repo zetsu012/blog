@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Badge from '../../components/Badge.astro';
+import { listAllPosts, listCategories } from '../../lib/db';
+import { shortDate } from '../../lib/format';
+
+const [posts, categories] = await Promise.all([listAllPosts(), listCategories()]);
+---
+<BaseLayout title="Dashboard" noindex>
+  <Section innerClass="p-4 py-8 lg:p-12">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div class="subheader mb-2">Admin</div>
+        <h1 class="h1 font-plex-serif text-accent-blue dark:text-blue-300">Posts</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <form method="post" action="/api/auth/logout"><button class="btn-secondary" type="submit">Sign out</button></form>
+        <a class="btn-primary" href="/admin/posts/new">New post</a>
+      </div>
+    </div>
+
+    {posts.length === 0 ? (
+      <p class="font-zed-mono text-xs text-offgray-500">No posts yet — write your first one.</p>
+    ) : (
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="subheader border-b text-left default-border-color">
+              <th class="py-2 pr-4 font-normal">Title</th>
+              <th class="py-2 pr-4 font-normal">Category</th>
+              <th class="py-2 pr-4 font-normal">Status</th>
+              <th class="py-2 pr-4 font-normal">Date</th>
+              <th class="py-2 font-normal"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {posts.map((p) => (
+              <tr class="border-b default-border-color" data-row={p.id}>
+                <td class="py-2.5 pr-4"><a class="zlink" href={`/admin/posts/${p.id}`}>{p.title}</a></td>
+                <td class="py-2.5 pr-4 text-xs">{p.category_name ?? '—'}</td>
+                <td class="py-2.5 pr-4">
+                  <div class="flex gap-1.5">
+                    {p.status === 'draft' ? <Badge variant="draft" /> : <span class="font-mono text-[0.625rem]">Published</span>}
+                    {p.featured === 1 && <Badge variant="featured" />}
+                  </div>
+                </td>
+                <td class="py-2.5 pr-4 font-mono text-[0.625rem] text-offgray-600 dark:text-offgray-500">{shortDate(p.published_at ?? p.updated_at)}</td>
+                <td class="py-2.5 text-right text-xs">
+                  {p.status === 'published' && <a class="zlink mr-3" href={`/blog/${p.slug}`}>View</a>}
+                  <button type="button" class="text-red-600 underline decoration-red-600/30 hover:decoration-red-600 dark:text-red-400" data-delete={p.id} data-title={p.title}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </Section>
+
+  <Section innerClass="p-4 py-8 lg:p-12">
+    <div class="subheader mb-4">Categories</div>
+    <ul class="mb-4 flex flex-wrap gap-2" id="cat-list">
+      {categories.map((c) => (
+        <li class="flex items-center gap-2 rounded-sm border px-2 py-1 text-sm default-border-color">
+          {c.name}
+          <button type="button" class="text-xs text-offgray-400 hover:text-red-500" data-del-cat={c.id} aria-label={`Delete ${c.name}`}>✕</button>
+        </li>
+      ))}
+    </ul>
+    <form id="cat-form" class="flex max-w-md gap-2">
+      <input name="name" placeholder="New category name" required class="input flex-1" />
+      <button class="btn-secondary" type="submit">Add</button>
+    </form>
+  </Section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-delete]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      if (!confirm(`Delete "${btn.dataset.title}"? This cannot be undone.`)) return;
+      const res = await fetch(`/api/posts/${btn.dataset.delete}`, { method: 'DELETE' });
+      if (res.ok) document.querySelector(`[data-row="${btn.dataset.delete}"]`)?.remove();
+      else alert('Delete failed');
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-del-cat]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      if (!confirm('Delete this category? Posts in it become uncategorised.')) return;
+      const res = await fetch(`/api/categories?id=${btn.dataset.delCat}`, { method: 'DELETE' });
+      if (res.ok) btn.closest('li')?.remove();
+    }),
+  );
+  document.getElementById('cat-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    const name = (form.elements.namedItem('name') as HTMLInputElement).value;
+    const res = await fetch('/api/categories', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name }),
+    });
+    if (res.ok) location.reload();
+    else alert((await res.json()).error ?? 'Failed');
+  });
+</script>

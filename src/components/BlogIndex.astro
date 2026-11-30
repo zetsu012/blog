@@ -1,0 +1,62 @@
+---
+// Shared body for /blog, /blog/featured and /blog/category/[slug].
+import type { Category, PostSummary } from '../lib/db';
+import Section from './Section.astro';
+import FeaturedCard from './FeaturedCard.astro';
+import PostRow from './PostRow.astro';
+
+interface Props {
+  cards: PostSummary[];
+  posts: PostSummary[];
+  categories: Category[];
+  active: string; // 'all' | 'featured' | category slug
+}
+const { cards, posts, categories, active } = Astro.props;
+const newestId = cards[0]?.id;
+
+const items = [
+  { key: 'all', label: 'All Posts', href: '/blog' },
+  { key: 'featured', label: 'Featured Posts', href: '/blog/featured' },
+  ...categories.map((c) => ({ key: c.slug, label: c.name, href: `/blog/category/${c.slug}` })),
+];
+const base =
+  'fv-style w-full shrink-0 text-nowrap border-b p-2.5 text-center focus-visible:[outline-offset:-4px]! lg:border-b-0 lg:border-l lg:px-4 lg:py-1 lg:text-left lg:text-wrap';
+const inactive = 'default-border-color hover:bg-offgray-50/40 hover:text-black dark:hover:bg-offgray-500/5 dark:hover:text-offgray-50';
+const activeCls =
+  'text-accent-blue bg-accent-blue/5 border-accent-blue/50 dark:border-blue-300/40 dark:bg-accent-blue/12 dark:text-blue-400';
+---
+{cards.length > 0 && (
+  <Section innerClass="p-4 py-8 lg:p-8 lg:py-16">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {cards.map((p) => <FeaturedCard post={p} newest={p.id === newestId} />)}
+    </div>
+  </Section>
+)}
+
+<Section>
+  <div class="relative grid w-full grid-cols-5">
+    <div class="col-span-5 lg:col-span-1">
+      <nav class="sticky top-[57px] py-6 lg:py-10" aria-label="Categories">
+        <div class="subheader border-b px-0 pb-2.5 text-center default-border-color lg:border-b-0 lg:pl-[15px] lg:text-left">Categories</div>
+        <ul class="flex overflow-x-auto text-sm lg:flex-col">
+          {items.map((it) => (
+            <li class="flex w-full flex-1">
+              <a class:list={[base, it.key === active ? activeCls : inactive]} href={it.href} aria-current={it.key === active ? 'page' : undefined}>
+                {it.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <div class="col-span-5 min-h-[400px] p-4 lg:col-span-4 lg:border-l lg:p-10 default-border-color">
+      {posts.length === 0 ? (
+        <p class="py-10 text-center font-zed-mono text-xs text-offgray-500">No posts here yet.</p>
+      ) : (
+        <div class="flex flex-col gap-0.5">
+          {posts.map((p) => <PostRow post={p} />)}
+        </div>
+      )}
+    </div>
+  </div>
+</Section>
