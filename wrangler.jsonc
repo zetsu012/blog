@@ -6,7 +6,7 @@
   "observability": { "enabled": true },
   "d1_databases": [
     {
-      "binding": "DB",
+      "binding": "blog_db",
       "database_name": "blog-db",
       // Replace with the id printed by `npx wrangler d1 create blog-db`
       "database_id": "a32a9a43-8972-41d7-9f9f-7de3ea5f31e0",
