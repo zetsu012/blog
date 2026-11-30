@@ -51,7 +51,14 @@ const kbd =
             </a>
           </li>
         </>
-      ) : null}
+      ) : (
+        <li>
+          <a class:list={[secondaryBtn, 'pr-1']} href="/admin/login" data-signin>
+            Sign in
+            <kbd aria-hidden="true" class={kbd}>S</kbd>
+          </a>
+        </li>
+      )}
     </ul>
   </nav>
   <span class="hidden flex-1 border-x default-border-color lg:block"></span>
@@ -72,5 +79,6 @@ const kbd =
     if (e.metaKey || e.ctrlKey || e.altKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
     if (e.key === 't' || e.key === 'T') toggle();
     if ((e.key === 'n' || e.key === 'N') && document.querySelector('a[href="/admin/posts/new"]')) location.href = '/admin/posts/new';
+    if ((e.key === 's' || e.key === 'S') && document.querySelector('[data-signin]')) location.href = '/admin/login';
   });
 </script>

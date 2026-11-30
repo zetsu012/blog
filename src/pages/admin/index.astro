@@ -64,6 +64,7 @@ const [posts, categories] = await Promise.all([listAllPosts(), listCategories()]
       {categories.map((c) => (
         <li class="flex items-center gap-2 rounded-sm border px-2 py-1 text-sm default-border-color">
           {c.name}
+          <button type="button" class="text-xs text-offgray-400 hover:text-accent-blue dark:hover:text-blue-300" data-rename-cat={c.id} data-name={c.name} aria-label={`Rename ${c.name}`}>✎</button>
           <button type="button" class="text-xs text-offgray-400 hover:text-red-500" data-del-cat={c.id} aria-label={`Delete ${c.name}`}>✕</button>
         </li>
       ))}
@@ -89,6 +90,19 @@ const [posts, categories] = await Promise.all([listAllPosts(), listCategories()]
       if (!confirm('Delete this category? Posts in it become uncategorised.')) return;
       const res = await fetch(`/api/categories?id=${btn.dataset.delCat}`, { method: 'DELETE' });
       if (res.ok) btn.closest('li')?.remove();
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-rename-cat]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const name = prompt('Rename category', btn.dataset.name)?.trim();
+      if (!name || name === btn.dataset.name) return;
+      const res = await fetch(`/api/categories?id=${btn.dataset.renameCat}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      });
+      if (res.ok) location.reload();
+      else alert((await res.json()).error ?? 'Rename failed');
     }),
   );
   document.getElementById('cat-form')?.addEventListener('submit', async (e) => {
